@@ -13,7 +13,7 @@
     <FileAlignment>512</FileAlignment>
     <Deterministic>true</Deterministic>
     <LangVersion>latest</LangVersion>
-    <ManagedPath>C:\Users\Adas\Desktop\Managed</ManagedPath>
+    <ManagedDir Condition=" '$(ManagedDir)' == '' ">C:\Users\Adas\Desktop\Managed</ManagedDir>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -50,15 +50,23 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Assembly-CSharp">
-      <HintPath>$(ManagedPath)\Assembly-CSharp.dll</HintPath>
+      <HintPath>$(ManagedDir)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp-firstpass">
+      <HintPath>$(ManagedDir)\Assembly-CSharp-firstpass.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(ManagedDir)\UnityEngine.CoreModule.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="LabApi">
-      <HintPath>$(ManagedPath)\LabApi.dll</HintPath>
+      <HintPath>$(ManagedDir)\LabApi.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="YamlDotNet">
-      <HintPath>$(ManagedPath)\YamlDotNet.dll</HintPath>
+      <HintPath>$(ManagedDir)\YamlDotNet.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="System" />
@@ -71,8 +79,20 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Config.cs" />
     <Compile Include="IOPR.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <!-- game code since 15.0 -->
+  <ItemGroup Condition="Exists('$(ManagedDir)/Northwood.SCPSL.dll')">
+    <Reference Include="Northwood.SCPSL">
+      <HintPath>$(ManagedDir)\Northwood.SCPSL.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="DigitalDust">
+      <HintPath>$(ManagedDir)\DigitalDust.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
